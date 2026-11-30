@@ -57,7 +57,7 @@ Both managed hooks run yours first. If yours exits non-zero, the commit stops. W
 
 ## CI (the hard gate)
 
-Copy `templates/deployable.yml` to `.github/workflows/deployable.yml`. It checks out the committed tree (no composer build, exactly what a raw deploy sees), checks out this tool pinned to `v1`, and runs the check.
+Copy `templates/deployable.yml` to `.github/workflows/deployable.yml`. It checks out the committed tree (no composer build, exactly what a raw deploy sees), checks out this tool pinned to `v1`, and runs the check. Its token can only read the repository, and neither checkout keeps it.
 
 ## CLI
 
