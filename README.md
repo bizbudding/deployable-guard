@@ -59,6 +59,10 @@ Both managed hooks run yours first. If yours exits non-zero, the commit stops. W
 
 Copy `templates/deployable.yml` to `.github/workflows/deployable.yml`. It checks out the committed tree (no composer build, exactly what a raw deploy sees), checks out this tool pinned to `v1`, and runs the check. Its token can only read the repository, and neither checkout keeps it.
 
+## Release on tag (paid plugins)
+
+`templates/release.yml` is not part of the guard. It lives here so the fleet's shared workflows have one home. Copy it to `.github/workflows/release.yml` in plugins that publish GitHub Releases. Pushing an annotated `X.Y.Z` tag then creates the Release, with the tag message as the notes. A lightweight tag fails the run, and a Release that already exists is left alone. This matters because plugin-update-checker serves the latest Release and ignores newer tags, so a tag without a Release never reaches sites.
+
 ## CLI
 
 ```
