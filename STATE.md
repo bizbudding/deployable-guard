@@ -1,7 +1,9 @@
 # State
-Updated: 2026-10-16 by Claude (Opus 5.5)
+Updated: 2026-12-08 by Claude (Opus 5.5)
 
 ## Now
+
+2026-12-08: `templates/phpstan.yml` added on `develop` for the fleet PHPStan rollout (plan `~/Plugins/.agents/2026-12-07-fleet-current-plan.md`, M5). `main` gets it once Mike approves the merge. `templates/release.yml` landed on `main` first; `develop` was fast-forwarded to it.
 
 v1.2.0 is released (2026-10-16, `7eaebbc`, tags `v1.2.0` and `v1` pushed). The managed pre-commit runs a machine's own pre-commit first, and a new managed commit-msg hook runs its commit-msg, when `git config deployable-guard.extraHooks` names a folder of them. On Mike's Mac it points at the mai-sites-ops hooks, which refuse client and server names. Unset or missing, nothing extra runs.
 

@@ -63,6 +63,10 @@ Copy `templates/deployable.yml` to `.github/workflows/deployable.yml`. It checks
 
 `templates/release.yml` is not part of the guard. It lives here so the fleet's shared workflows have one home. Copy it to `.github/workflows/release.yml` in plugins that publish GitHub Releases. Pushing an annotated `X.Y.Z` tag then creates the Release, with the tag message as the notes. A lightweight tag fails the run, and a Release that already exists is left alone. This matters because plugin-update-checker serves the latest Release and ignores newer tags, so a tag without a Release never reaches sites.
 
+## PHPStan (every plugin)
+
+`templates/phpstan.yml` is not part of the guard either. Copy it to `.github/workflows/phpstan.yml` in every plugin. It installs the dev dependencies and runs `composer stan`. The plugin carries the rest: `phpstan/phpstan` and `php-stubs/wordpress-stubs` in `require-dev`, a `stan` script (`phpstan analyse --memory-limit=1G`), `config.platform.php` set to the plugin's `Requires PHP`, a `phpstan.neon.dist` at level 5 or higher that includes `phpstan-baseline.neon`, and that baseline, generated on day one so only new errors fail. When the plugin requires private maithemewp packages, the repo needs the `COMPOSER_GITHUB_TOKEN` secret.
+
 ## CLI
 
 ```
